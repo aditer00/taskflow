@@ -6,6 +6,7 @@ This is a multi-language **12-Factor App** case study repository. Each language 
 
 - `laravel/` — Laravel + Livewire implementation (Nginx + PHP-FPM `8.4.27`)
 - `golang/` — Go implementation (`net/http` + `html/template`, single static binary)
+- `laravel-rust/` — Laravel for Rust implementation (`laravel-rust` + Inertia React, single compiled binary)
 - `docs/` — Architecture specs (`docs/specs/`) and implementation plans (`docs/plans/`)
 - `DESIGN.md` — Shared UI design direction (light mode, Notion-inspired, `#0075de` primary accent)
 
@@ -19,6 +20,7 @@ This is a multi-language **12-Factor App** case study repository. Each language 
 
 - **Laravel (`laravel/`):** `docker compose exec -T app php artisan test`
 - **Golang (`golang/`):** `docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$(pwd):/app" -w /app golang:1.24.3-alpine go test ./...`
+- **Laravel for Rust (`laravel-rust/`):** `docker run --rm -e CARGO_TARGET_DIR=/app/target -v "$(pwd):/app" -v taskflow_cargo_registry:/usr/local/cargo/registry -v taskflow_cargo_target:/app/target -w /app rust:1.100.1-slim-bookworm cargo test`
 
 ## 12-Factor & UI Rules
 
